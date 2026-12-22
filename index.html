@@ -292,12 +292,36 @@
   .mapa { margin: 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; }
   .mapa iframe { display: block; width: 100%; height: 100%; min-height: 20rem; border: 0; flex: 1; background: var(--surface-2); }
   .mapa figcaption { font-size: .82rem; color: var(--ink-2); padding: .7rem 1rem; border-top: 1px solid var(--line); }
-  .m-av { stroke: var(--surface); stroke-width: 12; fill: none; }
-  .m-calle { stroke: var(--surface); stroke-width: 4; fill: none; opacity: .8; }
-  .m-plaza { fill: var(--trace); opacity: .3; }
-  .m-plaza-t { font: 700 13px var(--font-display); fill: var(--price-ink); }
-  .m-t { font: 600 10.5px var(--font-mono); fill: var(--ink-2); }
-  .m-st { font: 700 12px var(--font-display); fill: var(--ink); }
+  .mapa-lugar { position: relative; flex: 1; min-height: 23rem; background: var(--m-suelo); overflow: hidden; }
+  .mapa { --m-suelo: #E3EDF4; --m-calle: #FFFFFF; --m-borde: #C9D8E3; --m-av: #BFE6F6; --m-av-b: #7CC7E4; --m-pasto: #BFE5D6; --m-pasto-t: #0F6549; }
+  :root[data-theme="dark"] .mapa { --m-suelo: #0B1826; --m-calle: #1D3348; --m-borde: #0B1826; --m-av: #12587A; --m-av-b: #0B1826; --m-pasto: #12382F; --m-pasto-t: #6FD3B0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapa { --m-suelo: #0B1826; --m-calle: #1D3348; --m-borde: #0B1826; --m-av: #12587A; --m-av-b: #0B1826; --m-pasto: #12382F; --m-pasto-t: #6FD3B0; } }
+  .mapa-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mapa-svg path { stroke-linejoin: round; stroke-linecap: round; }
+  .m-verde { fill: var(--m-pasto); }
+  .m-borde path, .m-calles path { fill: none; }
+  .m-borde path { stroke: var(--m-borde); } .m-calles path { stroke: var(--m-calle); }
+  .m-borde .w3 { stroke: var(--m-av-b); } .m-calles .w3 { stroke: var(--m-av); }
+  .m-borde .w1 { stroke-width: 17; } .m-borde .w2 { stroke-width: 19; } .m-borde .w3 { stroke-width: 27; }
+  .m-calles .w1 { stroke-width: 14; } .m-calles .w2 { stroke-width: 16; } .m-calles .w3 { stroke-width: 23; }
+  .mapa-svg text { text-anchor: middle; }
+  .m-av-t { font: 700 15px var(--font-display); fill: var(--ink); }
+  .m-c-t { font: 500 12.5px var(--font-body); fill: var(--ink-2); }
+  .m-s-t { font: 700 14px var(--font-display); fill: var(--ink); }
+  .m-plaza-t { font: 700 14px var(--font-display); fill: var(--m-pasto-t); }
+  .m-subte { fill: #007A99; stroke: #fff; stroke-width: 2.5; } .m-subte-l { font: 800 15px var(--font-display); fill: #fff; }
+  .m-subte-t { font: 700 14px var(--font-display); fill: var(--ink); paint-order: stroke; stroke: var(--m-suelo); stroke-width: 4px; }
+  .m-gota { fill: #0B1530; stroke: #fff; stroke-width: 3; }
+  .m-onda { fill: var(--cyan); opacity: .28; }
+  .mapa-ficha { position: absolute; left: .8rem; right: .8rem; bottom: .8rem; max-width: 21rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: .75rem .9rem; display: flex; gap: .8rem; align-items: center; justify-content: space-between; }
+  .mapa-ficha b { display: block; font-family: var(--font-display); }
+  .mapa-ficha span { font-size: .84rem; line-height: 1.4; color: var(--ink-2); display: block; }
+  .mapa-ficha a { flex: none; font: 700 .9rem var(--font-display); color: #fff; background: #07698F; border-radius: 9px; padding: .7rem .85rem; text-decoration: none; }
+  .mapa-ficha a:focus-visible { outline: 3px solid var(--cyan-bright); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mapa.ver .m-pin { animation: mapaCae .7s cubic-bezier(.3,1.5,.6,1) both; } .mapa.ver .m-onda { animation: mapaOnda 2.4s ease-out .7s 3; }
+    @keyframes mapaCae { from { transform: translateY(-160px); opacity: 0; } } @keyframes mapaOnda { from { transform: scale(.4); opacity: .6; } to { transform: scale(2); opacity: 0; } }
+  }
   .m-sub circle { fill: #18A8E0; stroke: var(--surface); stroke-width: 2; }
   .m-sub text { font: 800 12px var(--font-display); fill: #fff; }
 
@@ -579,8 +603,35 @@
         </div>
       </div>
       <figure class="mapa">
-        <iframe title="Mapa de ChipZone, Sarandí 86, Congreso, Ciudad de Buenos Aires" src="https://maps.google.com/maps?q=Sarand%C3%AD%2086%2C%20Ciudad%20de%20Buenos%20Aires&amp;z=16&amp;output=embed" width="600" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <figcaption>Sarandí 86, Congreso, CABA.</figcaption>
+        <div class="mapa-lugar"><svg class="mapa-svg" viewBox="-270 -300 760 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa: ChipZone en Sarandí 86, Congreso, entre Av. Rivadavia e Hipólito Yrigoyen, cerca de la estación Congreso del subte A">
+<path class="m-verde" d="M513,-45L510,-37L406,-27L398,-32L333,-24L314,-34L307,-42L302,-99L309,-110L322,-116L474,-127L484,-125L508,-108ZM518,-130L545,-135L581,-133L622,-104L651,-92L674,-89L675,-62L653,-47L527,-37L522,-44L515,-115ZM-369,55L-274,48L-260,59L-257,155L-263,162L-360,170Z"/>
+<g class="m-borde"><path class="w1" d="M11,594L11,529L0,282L-3,148L-7,16L-14,-109L-21,-245L-27,-368L-39,-502M394,-23L400,115L400,312L398,497L397,594M508,-141L520,-33L527,96L530,108L530,350L527,378L528,482M-143,-97L-142,-83L-133,158L-131,299L-131,419L-128,544M-398,50L-402,-73L-413,-210L-415,-336L-424,-475M-371,439L-398,50M-519,61L-7,16L126,7L243,3L261,-1M-512,193L-270,170L400,115L529,102L664,91L785,81M655,-44L664,91L663,225L660,480M640,-296L651,-162M-535,-201L-274,-222L-145,-233L-21,-245L116,-257L371,-273L764,-306M361,-537L371,-273L382,-129M764,-438L627,-428L496,-415L366,-408L239,-398L106,-384L-27,-368L-161,-357L-287,-346L-540,-328M-705,329L-391,308L-248,299L-84,287L0,282L131,270L271,255L400,244L663,225L801,212M-255,489L-251,479L-254,440L-248,299L-248,168L-251,45L-253,28L-261,-87M-172,-491L-160,-346L-143,-109L-143,-97M-261,-87L-275,-232L-287,-346L-299,-491M493,-547L496,-415L500,-284L508,-141M651,-162L774,-177L902,-187"/><path class="w2" d="M655,-44L669,-49L680,-66L680,-101L678,-139L666,-154L651,-162L592,-154L558,-144M123,-121L124,-85L128,138L131,270L136,396L142,594M94,-512L106,-384L116,-257L123,-121M313,-124L300,-109L295,-94L296,-73L300,-43L313,-23L329,-17M261,-1L280,-8L329,-17L372,-19L394,-23L655,-44"/><path class="w3" d="M281,594L279,505L268,126L261,-1L262,-11L261,-37L254,-126L245,-265L239,-398L231,-525M-493,446L-244,430L-125,419L136,396L529,363L660,352L792,342M905,-120L758,-108L657,-99L642,-102L607,-127L581,-141L558,-144L508,-141L464,-136L304,-123L254,-126L236,-131L51,-114L-14,-109L-274,-86L-402,-73L-526,-61"/></g>
+<g class="m-calles"><path class="w1" d="M11,594L11,529L0,282L-3,148L-7,16L-14,-109L-21,-245L-27,-368L-39,-502M394,-23L400,115L400,312L398,497L397,594M508,-141L520,-33L527,96L530,108L530,350L527,378L528,482M-143,-97L-142,-83L-133,158L-131,299L-131,419L-128,544M-398,50L-402,-73L-413,-210L-415,-336L-424,-475M-371,439L-398,50M-519,61L-7,16L126,7L243,3L261,-1M-512,193L-270,170L400,115L529,102L664,91L785,81M655,-44L664,91L663,225L660,480M640,-296L651,-162M-535,-201L-274,-222L-145,-233L-21,-245L116,-257L371,-273L764,-306M361,-537L371,-273L382,-129M764,-438L627,-428L496,-415L366,-408L239,-398L106,-384L-27,-368L-161,-357L-287,-346L-540,-328M-705,329L-391,308L-248,299L-84,287L0,282L131,270L271,255L400,244L663,225L801,212M-255,489L-251,479L-254,440L-248,299L-248,168L-251,45L-253,28L-261,-87M-172,-491L-160,-346L-143,-109L-143,-97M-261,-87L-275,-232L-287,-346L-299,-491M493,-547L496,-415L500,-284L508,-141M651,-162L774,-177L902,-187"/><path class="w2" d="M655,-44L669,-49L680,-66L680,-101L678,-139L666,-154L651,-162L592,-154L558,-144M123,-121L124,-85L128,138L131,270L136,396L142,594M94,-512L106,-384L116,-257L123,-121M313,-124L300,-109L295,-94L296,-73L300,-43L313,-23L329,-17M261,-1L280,-8L329,-17L372,-19L394,-23L655,-44"/><path class="w3" d="M281,594L279,505L268,126L261,-1L262,-11L261,-37L254,-126L245,-265L239,-398L231,-525M-493,446L-244,430L-125,419L136,396L529,363L660,352L792,342M905,-120L758,-108L657,-99L642,-102L607,-127L581,-141L558,-144L508,-141L464,-136L304,-123L254,-126L236,-131L51,-114L-14,-109L-274,-86L-402,-73L-526,-61"/></g>
+<text class="m-av-t" x="-62" y="-101" transform="rotate(-5 -62 -101)" dy=".35em">Av. Rivadavia</text>
+<text class="m-av-t" x="735" y="-102" transform="rotate(-5 735 -102)" dy=".35em">Av. de Mayo</text>
+<text class="m-av-t" x="249" y="-215" transform="rotate(86 249 -215)" dy=".35em">Av. Callao</text>
+<text class="m-av-t" x="265" y="66" transform="rotate(88 265 66)" dy=".35em">Av. Entre Ríos</text>
+<text class="m-av-t" x="60" y="407" transform="rotate(-5 60 407)" dy=".35em">Av. Belgrano</text>
+<text class="m-c-t" x="-72" y="22" transform="rotate(-5 -72 22)" dy=".35em">Hipólito Yrigoyen</text>
+<text class="m-c-t" x="62" y="143" transform="rotate(-5 62 143)" dy=".35em">Adolfo Alsina</text>
+<text class="m-c-t" x="60" y="277" transform="rotate(-5 60 277)" dy=".35em">Moreno</text>
+<text class="m-s-t" x="-4" y="75" transform="rotate(88 -4 75)" dy=".35em">Sarandí</text>
+<text class="m-c-t" x="-137" y="80" transform="rotate(88 -137 80)" dy=".35em">Rincón</text>
+<text class="m-c-t" x="127" y="72" transform="rotate(88 127 72)" dy=".35em">Cbte. de los Pozos</text>
+<text class="m-c-t" x="398" y="60" transform="rotate(90 398 60)" dy=".35em">Solís</text>
+<text class="m-c-t" x="-22" y="-185" transform="rotate(87 -22 -185)" dy=".35em">Ayacucho</text>
+<text class="m-c-t" x="119" y="-190" transform="rotate(87 119 -190)" dy=".35em">Riobamba</text>
+<text class="m-c-t" x="48" y="-251" transform="rotate(-5 48 -251)" dy=".35em">Bartolomé Mitre</text>
+<text class="m-c-t" x="-152" y="-180" transform="rotate(86 -152 -180)" dy=".35em">Junín</text>
+<text class="m-c-t" x="-250" y="100" transform="rotate(90 -250 100)" dy=".35em">Pasco</text>
+<text class="m-c-t" x="45" y="-377" transform="rotate(-6 45 -377)" dy=".35em">Tte. Gral. Perón</text>
+<text class="m-plaza-t" x="362" y="-78">Plaza del<tspan x="362" dy="17">Congreso</tspan></text>
+<g transform="translate(198 -121)"><circle class="m-subte" r="13"/><text class="m-subte-l" dy=".36em">A</text><text class="m-subte-t" y="-21">Congreso</text></g>
+<g transform="translate(0 -4)"><g class="m-pin"><circle class="m-onda" r="26"/><path class="m-gota" d="M0 0C-9-15-31-30-31-55A31 31 0 0 1 31-55C31-30 9-15 0 0Z"/><g transform="translate(1.5 -55) scale(.165)" fill="none"><path d="M92-36V-48A44 44 0 0 0 48-92H-48A44 44 0 0 0-92-48V48A44 44 0 0 0-48 92H48A44 44 0 0 0 92 48V36" stroke="#fff" stroke-width="40"/><path d="M-30-30H30L-30 30H30" stroke="#00C8FF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+</svg>
+          <div class="mapa-ficha"><div><b>Sarandí 86</b><span>Lun a vie de 9 a 18 h<br>Sábados de 9 a 13 h</span></div><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chip+Zone%2C+Sarand%C3%AD+86%2C+CABA" target="_blank" rel="noopener">Cómo llegar</a></div>
+        </div>
+        <figcaption>Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OpenMapTiles</figcaption>
       </figure>
     </div>
   </section>
@@ -833,5 +884,6 @@ ds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ds.forEa
 }
 </script>
 
+<script>(function(){var m=document.querySelector('.mapa');if(!m||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e,o){if(e[0].isIntersecting){m.classList.add('ver');o.disconnect()}},{threshold:.4}).observe(m)})()</script>
 </body>
 </html>
