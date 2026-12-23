@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonik para talleres</title>
+<meta name="claude:search" content="Web de venta de Zonik, el programa para talleres de computadoras. Muestra cómo se ordena el taller, el bot de WhatsApp que da turnos, dos planes y preguntas frecuentes. Landing page oscura en azul y naranja.">
+<meta name="description" content="Clientes, reparaciones, comprobantes, presupuestos, turnos y cobros de tu taller en un solo lugar. 30 días gratis, sin tarjeta.">
+<meta name="theme-color" content="#070D1C">
+<link rel="canonical" href="https://chipzoneinformatica.com.ar/zonik.html">
+<link rel="icon" type="image/png" href="marca/zonik/icono-192.png">
+<link rel="apple-touch-icon" href="marca/zonik/icono-180.png">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="Zonik para talleres">
+<meta property="og:description" content="Clientes, reparaciones, comprobantes, presupuestos, turnos y cobros de tu taller en un solo lugar. 30 días gratis, sin tarjeta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chipzoneinformatica.com.ar/zonik.html">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://chipzoneinformatica.com.ar/marca/zonik/icono-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Urbanist:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: una sola columna larga pensada para el celular; bandas de ancho completo que alternan dos fondos azul noche; el naranja queda solo para los botones de acción y el punto del logo. */
+:root{
+  color-scheme:dark;
+  --fondo:#070D1C; --banda:#0A1226; --superficie:#0D1730; --alto:#13203F;
+  --linea:#1F2E55; --linea-b:#2A3C6B;
+  --tinta:#F1F5FF; --suave:#C4D0EA; --tenue:#9DAED0;
+  --celeste:#3BC6F0; --azul:#2F6BFF;
+  --acento:#FF6B1A; --acento-b:#FF8A3D; --sobre-acento:#1A0A00;
+  --ok:#3DDC84;
+  --wa-sale:#005C4B; --wa-sale-t:#F1FFFA; --wa-entra:#1B2A4F;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --texto:"Urbanist","IBM Plex Sans",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.08;letter-spacing:-.015em}
+h1{font-size:clamp(34px,8.6vw,62px);font-weight:800}
+h2{font-size:clamp(26px,6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.005em}
+a{color:var(--celeste)}
+:focus-visible{outline:2px solid var(--celeste);outline-offset:3px;border-radius:6px}
+.w{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+section.b{background:var(--banda);border-block:1px solid var(--linea)}
+.pila{display:grid;gap:22px}
+.bajada{color:var(--suave);font-size:19px;max-width:60ch}
+.chica{font-size:14px;color:var(--tenue)}
+.grad{background:linear-gradient(120deg,var(--celeste),var(--azul));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Cabecera y hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 0px);padding-bottom:0;
+  background:radial-gradient(900px 480px at 20% -10%,rgba(47,107,255,.28),transparent 65%),radial-gradient(700px 420px at 100% 10%,rgba(59,198,240,.12),transparent 60%),var(--fondo)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.marca{display:flex;align-items:center;gap:10px;font:800 21px var(--display);letter-spacing:.14em;color:var(--tinta);text-decoration:none}
+.barra a.liga{font-weight:600;font-size:15px;color:var(--suave);text-decoration:none}
+.hero-g{display:grid;gap:36px;padding-block:28px 56px;align-items:center}
+@media(min-width:880px){.hero-g{grid-template-columns:1.15fr .85fr;padding-block:48px 72px}}
+.hero-g>*{min-width:0}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;font:700 17px var(--texto);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.a{background:var(--acento);color:var(--sobre-acento)}
+.btn.a:hover{background:var(--acento-b)}
+.btn.s{background:transparent;color:var(--tinta);border-color:var(--linea-b)}
+.btn.s:hover{border-color:var(--celeste)}
+@media(max-width:480px){.botones .btn{flex:1 1 100%}}
+.riesgo{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--suave);font-size:15px;font-weight:500}
+.riesgo li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:middle}
+
+/* Teléfono y chats */
+.tel{background:#050912;border:1px solid var(--linea-b);border-radius:30px;padding:10px;max-width:360px;width:100%;margin-inline:auto;box-shadow:0 30px 80px -30px rgba(47,107,255,.55)}
+.tel-p{background:var(--superficie);border-radius:22px;overflow:hidden}
+.tel-c{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--alto);border-bottom:1px solid var(--linea);font-weight:600;font-size:15px}
+.tel-c i{width:32px;height:32px;border-radius:50%;background:var(--wa-entra);display:grid;place-items:center;font:700 14px var(--display);font-style:normal;color:var(--suave)}
+.tel-c small{display:block;font-weight:500;font-size:12px;color:var(--tenue)}
+.chat{display:grid;gap:8px;padding:14px 12px 16px}
+.g{max-width:86%;padding:8px 11px;border-radius:14px;font-size:15px;line-height:1.38}
+.g.e{background:var(--wa-entra);color:var(--tinta);justify-self:start;border-bottom-left-radius:4px}
+.g.z{background:var(--wa-sale);color:var(--wa-sale-t);justify-self:end;border-bottom-right-radius:4px}
+.g.r{background:#2A3142;color:#D5DAE6;justify-self:end;border-bottom-right-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+.hito{justify-self:center;font-size:13px;font-weight:600;color:var(--ok);border:1px solid rgba(61,220,132,.4);border-radius:999px;padding:5px 12px;margin-top:4px}
+.ej{text-align:center;font-size:13px;color:var(--tenue);margin-top:10px}
+
+/* Prueba */
+.nums{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.num{padding:22px 0;border-top:1px solid var(--linea-b);display:grid;gap:6px;align-content:start;padding-right:24px}
+.num b{font:800 clamp(40px,10vw,58px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num b small{font-size:.42em;font-weight:700;color:var(--suave);letter-spacing:0}
+.num p{color:var(--suave);max-width:28ch}
+
+/* Dolor */
+.quejas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.quejas blockquote{font:600 21px/1.3 var(--display);padding:20px 20px 22px;background:var(--superficie);border-radius:4px 18px 18px 18px;border:1px solid var(--linea);text-wrap:balance}
+
+/* Pasos */
+.pasos{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:p}
+.pasos li{counter-increment:p;display:grid;gap:8px;align-content:start}
+.pasos li::before{content:counter(p);font:800 18px var(--display);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--celeste);color:var(--celeste)}
+.pasos p{color:var(--suave)}
+
+/* Producto */
+.prod{display:grid;gap:28px;align-items:start}
+@media(min-width:880px){.prod{grid-template-columns:360px 1fr;gap:48px}}
+.prod>*{min-width:0}
+.pant{display:grid;gap:14px}
+.pan{background:var(--superficie);border:1px solid var(--linea);border-radius:16px;padding:16px;display:grid;gap:10px}
+.pan h3{font-size:14px;font-family:var(--texto);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.turno{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:10px 12px;background:var(--alto);border-radius:10px}
+.turno time{font:700 17px var(--display);font-variant-numeric:tabular-nums;grid-row:span 2}
+.turno span{font-size:14px;color:var(--suave)}
+.etapas{display:flex;flex-wrap:wrap;gap:6px}
+.etapas li{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--linea-b);color:var(--tenue)}
+.etapas li.ya{color:var(--tinta);border-color:var(--celeste)}
+.etapas li.hoy{background:var(--ok);border-color:var(--ok);color:#04220F}
+
+/* Robot vs Zonik */
+.duo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.duo figure{background:var(--superficie);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.duo figcaption{padding:12px 14px;font-weight:700;font-size:15px;border-bottom:1px solid var(--linea);background:var(--alto)}
+.duo .si figcaption{color:var(--ok)}
+.duo .no figcaption{color:var(--tenue)}
+
+/* Diferencias */
+.dif{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));column-gap:40px}
+.dif li{padding:20px 0;border-top:1px solid var(--linea-b);display:grid;gap:6px}
+.dif p{color:var(--suave)}
+
+/* Quién */
+.quien{display:grid;gap:20px;max-width:720px}
+.quien blockquote{font:600 clamp(22px,5vw,30px)/1.25 var(--display);text-wrap:balance}
+.firma{display:flex;align-items:center;gap:12px;color:var(--suave)}
+.firma i{width:52px;height:52px;border-radius:50%;background:var(--alto);border:1px dashed var(--linea-b);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--tenue);text-align:center;line-height:1.1}
+
+/* Precios */
+.planes{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+@media(min-width:600px){.planes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{position:relative;grid-row:span 5;grid-template-rows:subgrid;background:var(--superficie);border:1px solid var(--linea);border-radius:20px;padding:22px;display:grid;gap:14px;min-width:0}
+.plan.sel{border-color:var(--celeste);box-shadow:0 0 0 1px var(--celeste);background:linear-gradient(180deg,rgba(47,107,255,.14),transparent 55%),var(--superficie)}
+.elegir{font:700 15px var(--texto);min-height:44px;border-radius:12px;border:1px solid var(--linea-b);background:transparent;color:var(--tinta);cursor:pointer}
+.plan.sel .elegir{background:var(--celeste);border-color:var(--celeste);color:#04121F}
+.sello{position:absolute;top:-13px;left:20px;font-size:13px;font-weight:700;color:#04121F;background:var(--celeste);border-radius:999px;padding:3px 11px}
+.precio{font:800 44px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.precio small{display:block;margin-top:8px;font:600 15px var(--texto);color:var(--tenue);letter-spacing:0}
+.pesos{color:var(--suave);font-weight:600;font-variant-numeric:tabular-nums}
+.plan ul{display:grid;gap:8px;align-content:start}
+.plan li{padding-left:22px;position:relative;color:var(--suave)}
+.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.plan .elegir{align-self:end}
+.aparte{font-size:14px;color:var(--tenue);border-top:1px dashed var(--linea-b);padding-top:12px}
+
+/* Sin riesgo y preguntas */
+.cuatro{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cuatro li{align-content:start;background:var(--superficie);border:1px solid var(--linea);border-radius:16px;padding:18px;display:grid;gap:6px}
+.cuatro p{color:var(--suave)}
+.faq{display:grid;max-width:760px}
+details{border-top:1px solid var(--linea-b);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--linea-b)}
+summary{cursor:pointer;font:700 18px var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--celeste);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details>*:not(summary){margin-top:10px;color:var(--suave);max-width:62ch}
+
+.cierre{text-align:left;background:radial-gradient(800px 380px at 80% 120%,rgba(47,107,255,.30),transparent 65%),var(--banda)}
+footer{padding-block:28px 40px;color:var(--tenue);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s,border-color .15s}}
+.planes{max-width:820px;padding-top:6px}
+.num b.txt{font-size:clamp(28px,7vw,40px);line-height:1.05}
+.modulos{color:var(--suave);max-width:62ch}
+.modulos b{color:var(--tinta)}
+.bajada b{color:var(--tinta)}
+.cinta{justify-self:start;font-weight:700;font-size:15px;color:#04121F;background:var(--celeste);border-radius:999px;padding:5px 14px}
+.prox{display:inline-block;font:700 12.5px/1.3 var(--texto);color:var(--celeste);border:1px solid var(--celeste);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tel-c .prox{margin-left:auto}
+.sello.pronto{background:var(--superficie);color:var(--celeste);border:1px solid var(--celeste)}
+.quejas>div{display:grid;gap:10px;align-content:start}
+.quejas p{color:var(--suave);padding-inline:4px}
+.pant.tres{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.pant.tres .pan{align-content:start}
+.pant h3{color:var(--celeste);letter-spacing:0;text-transform:none;font-size:16px}
+.det{color:var(--suave);font-size:16px}
+.plata{display:grid;grid-template-columns:1fr auto;gap:8px 16px;color:var(--suave)}
+.plata b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.plata b.ok{color:var(--ok)}
+@media(min-width:700px){.quejas,.dif{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer a{color:var(--suave)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="zk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BC6F0"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 56 56"><path d="M10 12H44L12 44H46" fill="none" stroke="url(#zk)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="12" r="5.5" fill="#070D1C" stroke="#3BC6F0" stroke-width="3"/><circle cx="46" cy="44" r="7" fill="#FF6B1A"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="w">
+    <div class="barra">
+      <a class="marca" href="#arriba" id="arriba"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg>ZONIK</a>
+      <a class="liga" href="#precios">Precios</a>
+    </div>
+    <div class="hero-g">
+      <div class="pila">
+        <h1>Que ningún cliente se quede sin respuesta. <span class="grad">Ni sin turno.</span></h1>
+        <p class="bajada">El bot de Zonik contesta el WhatsApp y da los turnos. Ya lo hace todos los días en un taller real.</p>
+        <p class="bajada">Y además ordena clientes, reparaciones, comprobantes, presupuestos y cobros en un solo lugar.</p>
+        <div class="botones">
+          <a class="btn a" href="https://ig.me/m/zonik.talleres" target="_blank" rel="noopener">Pedí tu prueba gratis</a>
+          <a class="btn s" href="#hoy">Mirá cómo funciona</a>
+        </div>
+        <ul class="riesgo"><li>30 días gratis</li><li>Sin tarjeta</li><li>Soporte del equipo de Zonik</li></ul>
+        <p class="chica">Se abre el chat de Instagram. Mandanos «taller» y te decimos cuándo arrancás.</p>
+      </div>
+      <div>
+        <div class="tel" role="img" aria-label="Chat de ejemplo: una clienta escribe de noche que su notebook no enciende y el bot le responde y le pregunta qué máquina es">
+          <div class="tel-p">
+            <div class="tel-c"><i>L</i><div>Laura<small>22:47</small></div></div>
+            <div class="chat">
+              <p class="g e">Hola, mi notebook no enciende y tengo todo el trabajo ahí 😩</p>
+              <p class="g z">Hola, Laura. Qué mal momento, más con el trabajo adentro. Quedate tranquila que lo vemos.</p>
+              <p class="g z">¿Qué notebook es y de qué zona nos escribís?</p>
+              <p class="g e">Una Lenovo. Estoy en Almagro</p>
+              <p class="g z">¿Te queda mejor traerla mañana o el jueves?</p>
+              <p class="g e">Mañana a las 11</p>
+              <span class="hito">Turno agendado · mañana 11:00</span>
+            </div>
+          </div>
+        </div>
+        <p class="ej">Chat de ejemplo, con datos inventados.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="b">
+  <div class="w pila">
+    <h2>Probado en un taller real.</h2>
+    <p class="bajada">Zonik nació dentro de un taller real y se usa todos los días. Hoy lo abrimos a los talleres que quieren crecer sin perder clientes por no contestar a tiempo.</p>
+    <div class="nums">
+      <div class="num"><b class="txt">A cualquier hora</b><p>Contesta, pregunta qué le pasa al equipo y ofrece el turno.</p></div>
+      <div class="num"><b>68 <small>de 68</small></b><p>respuestas bien en el examen que el bot rinde todas las noches.</p><p class="chica">Examen del 22/12/2026.</p></div>
+    </div>
+    <p class="chica">Es el bot que atiende en ChipZone, el taller donde nació Zonik.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w pila">
+    <h2>Si alguna vez te pasó esto, Zonik es para vos.</h2>
+    <div class="quejas">
+      <div><blockquote>«Estoy con una placa abierta y el WhatsApp no para.»</blockquote><p>El bot contesta por vos y te avisa cuando hace falta que entres. Ya lo hace todos los días en un taller real.</p></div>
+      <div><blockquote>«Tengo los ingresos en un cuaderno y los precios perdidos en el WhatsApp.»</blockquote><p>Cada equipo queda con su cliente, su falla, su presupuesto y su estado.</p></div>
+      <div><blockquote>«Me trajo la notebook con cargador. ¿O sin cargador?»</blockquote><p>Queda en el comprobante de ingreso, y el cliente se lleva una copia.</p></div>
+      <div><blockquote>«Laburé todo el mes y no sé cuánto me quedó.»</blockquote><p>Ves lo que cobraste y lo que te queda después de los repuestos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="b" id="hoy">
+  <div class="w pila">
+    <h2>El taller, ordenado.</h2>
+    <p class="bajada">En el celular y en la compu, sin instalar nada: se abre en el navegador.</p>
+    <div class="pant tres">
+      <div class="pan"><h3>Entra un equipo</h3>
+        <b>Lenovo IdeaPad 3</b>
+        <p class="det">Laura Ejemplo · no enciende · deja cargador</p>
+        <p class="det">Se arma el comprobante con los datos de tu taller, listo para mandárselo.</p></div>
+      <div class="pan"><h3>Pasás el presupuesto</h3>
+        <p class="g z" style="max-width:100%">¡Hola! Ya revisé la Lenovo. Es el conector de carga. El arreglo sale $80.000. ¿Querés que avance?</p>
+        <p class="det">Zonik escribe el mensaje y abre tu WhatsApp. Lo mandás vos.</p></div>
+      <div class="pan"><h3>Sabés en qué está cada uno</h3>
+        <ul class="etapas"><li class="ya">Ingresó</li><li class="ya">Aceptó</li><li class="hoy">Lista</li><li>Retirada</li></ul>
+        <p class="det">Cuando la marcás lista, el aviso al cliente ya está escrito.</p></div>
+      <div class="pan"><h3>Los turnos, en un calendario</h3>
+        <div class="turno"><time>11:00</time><b>Laura Ejemplo</b><span>Lenovo · no enciende</span></div>
+        <p class="det">Marcás si vino o no vino, y los podés ver en el calendario del iPhone.</p></div>
+      <div class="pan"><h3>La plata del mes</h3>
+        <div class="plata"><span>Cobrado</span><b>$180.000</b><span>Repuestos</span><b>$30.000</b><span>Te queda</span><b class="ok">$150.000</b></div></div>
+      <div class="pan"><h3>Tus datos, aparte</h3>
+        <p class="det">Tu Zonik es una copia solo tuya: tus clientes no se mezclan con los de otro taller. Todas las noches se guarda una copia de seguridad.</p></div>
+    </div>
+    <p class="chica">Pantallas dibujadas, con datos inventados.</p>
+  </div>
+</section>
+
+<section id="viene">
+  <div class="w pila">
+    <p class="cinta">Ya atiende todos los días</p>
+    <h2>Un bot que atiende, y que no suena a robot.</h2>
+    <p class="bajada">La gente te trae la máquina donde tiene el trabajo y las fotos de la familia. El bot primero se interesa por lo que le pasó, y después habla de días y horarios.</p>
+    <div class="duo">
+      <figure class="no"><figcaption>Un bot de menú</figcaption>
+        <div class="chat"><p class="g e">Hola, se me mojó la notebook, ¿tiene arreglo?</p><p class="g r">Bienvenido. Marque 1 para presupuestos, 2 para estado de reparación, 3 para hablar con un asesor.</p><p class="g e">Se me mojó la notebook</p><p class="g r">Opción no válida. Marque 1, 2 o 3.</p></div></figure>
+      <figure class="si"><figcaption>El bot de Zonik</figcaption>
+        <div class="chat"><p class="g e">Hola, se me mojó la notebook, ¿tiene arreglo?</p><p class="g z">Uh, qué susto. No la prendas ni la enchufes, y la revisamos cuanto antes.</p><p class="g z">¿Qué notebook es y hace cuánto se mojó?</p></div></figure>
+    </div>
+    <p class="chica">Chats de ejemplo.</p>
+  </div>
+</section>
+
+<section class="b">
+  <div class="w pila">
+    <h2>Cómo arrancás.</h2>
+    <ol class="pasos">
+      <li><h3>Nos escribís por Instagram</h3><p>Mandanos «taller» a @zonik.talleres y contanos qué reparás.</p></li>
+      <li><h3>Te armamos tu Zonik</h3><p>Te pasamos tu link y tu usuario. Todo a distancia.</p></li>
+      <li><h3>Cargás tu primer equipo</h3><p>Completás los datos de tu taller y ya sale tu comprobante.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="precios">
+  <div class="w pila">
+    <h2>Precios a la vista.</h2>
+    <p class="bajada">Por mes, por taller. Sin contrato. El bot lo instalamos por orden de pedido: escribinos y te decimos cuándo le toca al tuyo.</p>
+    <div class="planes" id="planes"></div>
+    <p class="chica">Se cobra en pesos, al dólar oficial del día. En el plan con bot, los mensajes que cobra WhatsApp van aparte.</p>
+    <p class="modulos"><b>¿Vendés por Mercado Libre o hacés publicidad?</b> Estamos sumando esos módulos. <a href="https://ig.me/m/zonik.talleres" target="_blank" rel="noopener">Escribinos</a> y te avisamos cuando estén.</p>
+  </div>
+</section>
+
+<section class="b">
+  <div class="w pila">
+    <h2>Preguntas.</h2>
+    <div class="faq">
+      <details><summary>¿Qué puedo usar hoy y qué no?</summary><p>Hoy: clientes, reparaciones, comprobante de ingreso, presupuestos, turnos y cobros del mes. El bot de WhatsApp lo instalamos por orden de pedido. Mercado Libre y publicidad los estamos sumando. La factura de ARCA y Mercado Pago todavía no están.</p></details>
+      <details><summary>¿Qué pasa si el bot no sabe qué contestar?</summary><p>Te avisa y te deja el chat a vos.</p></details>
+      <details><summary>¿El bot da precios?</summary><p>Solo los que vos le cargues, y como vos le digas. Si preferís que no dé ninguno, no los da.</p></details>
+      <details><summary>¿Tengo que cambiar mi número de WhatsApp?</summary><p>No, usás el de siempre. Para tener el bot, ese número tiene que estar en WhatsApp Business, y lo conectamos con vos.</p></details>
+      <details><summary>¿Anda en el celular?</summary><p>Sí, en iPhone, en Android y en la compu. Se abre en el navegador y lo podés dejar con su ícono en la pantalla de inicio.</p></details>
+      <details><summary>¿Qué pasa cuando terminan los 30 días?</summary><p>Decidís si seguís. Como no pedimos tarjeta, no se te cobra nada solo.</p></details>
+      <details><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí. No hay contrato ni permanencia.</p></details>
+      <details><summary>¿Qué pasa con mis clientes si me voy?</summary><p>Son tuyos. Nos los pedís y te pasamos tus clientes y tus reparaciones.</p></details>
+      <details><summary>¿Sirve para celulares, consolas u otro rubro?</summary><p>Está hecho para talleres de computadoras. Si reparás otra cosa, escribinos y te decimos si te sirve.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="cierre">
+  <div class="w pila">
+    <h2>Probá Zonik 30 días en tu taller.</h2>
+    <p class="bajada">Escribinos y lo dejamos andando con vos.</p>
+    <div class="botones"><a class="btn a" href="https://ig.me/m/zonik.talleres" target="_blank" rel="noopener">Escribinos por Instagram</a></div>
+  </div>
+</section>
+
+<footer><div class="w">Zonik · Un producto de ChipZone · <a href="https://www.instagram.com/zonik.talleres/" target="_blank" rel="noopener">@zonik.talleres</a> · <a href="https://chipzoneinformatica.com.ar/privacy.html">Privacidad</a></div></footer>
+
+<script>
+/* ================= PRECIOS: se cambia todo desde acá =================
+   usd: precio por mes · destacado: el que se marca · Los planes de USD 249 y 299 y los
+   módulos (Mercado Libre, reseñas, publicidad) vuelven cuando se puedan instalar en otro taller. */
+const CHAT = "https://ig.me/m/zonik.talleres";
+const PLANES = [
+  { nombre: "Taller", usd: 25, sello: "Disponible hoy", destacado: false, boton: "Pedí tu prueba gratis", para: "Para ordenar el taller y dejar el cuaderno.",
+    trae: ["Clientes y reparaciones, con su historial", "Comprobante de ingreso con los datos de tu taller", "Presupuesto y aviso de «lista» ya escritos, para mandar por tu WhatsApp", "Calendario de turnos", "Cobros y repuestos del mes", "Copia de seguridad todas las noches"] },
+  { nombre: "Bot que atiende", usd: 119, sello: "Por orden de pedido", destacado: true, boton: "Reservá el lugar de tu taller", para: "Para que el WhatsApp se atienda solo.",
+    trae: ["Todo lo del plan Taller", "El bot contesta, pide los datos y da el turno", "Te avisa cuando un chat necesita una persona", "Da precios solo si vos se los cargás", "Con tu número de siempre, en WhatsApp Business"] }
+];
+/* ===================================================================== */
+document.getElementById("planes").innerHTML = PLANES.map(p => `
+  <article class="plan${p.destacado ? " sel" : ""}">
+    <span class="sello">${p.sello}</span>
+    <h3>${p.nombre}</h3>
+    <div class="precio">USD ${p.usd} <small>por mes · 30 días gratis</small></div>
+    <p>${p.para}</p>
+    <ul>${p.trae.map(t => `<li>${t}</li>`).join("")}</ul>
+    <a class="btn ${p.destacado ? "a" : "s"} elegir" href="${CHAT}" target="_blank" rel="noopener">${p.boton}</a>
+  </article>`).join("");
+</script>
+</body>
+</html>
